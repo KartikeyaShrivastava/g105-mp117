@@ -1,0 +1,54 @@
+# MP117 findings (written by src/mp117/findings.py from our own code)
+group_id: G105
+problem_id: MP117
+data_issues:
+  leaking_column:
+    present: false
+    column: null
+  unit_mixup:
+    present: false
+    column: null
+    group_value: null
+    factor: null
+  sentinel_value:
+    present: true
+    column: bush_age_yr
+    value: -1
+    count: 43
+  duplicate_rows:
+    present: true
+    count: 59
+  stuck_sensor:
+    present: false
+    column: null
+    start_date: null
+    end_date: null
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: true
+    column: flush
+    true_levels: 3
+tracking:
+  experiment_name: mp117_tea_plucking
+  best_run_id: e04247d9447143f4b2a93e4bdca840e3
+  registered_model_name: mp117_tea_model
+  champion_version: 2
+monitoring:
+  psi:
+    worker_exp_yr: 0.0235
+    rain_mm_week: 0.0417
+    slope_deg: 0.0474
+    temp_c: 3.569
+    bush_age_yr: 0.0448
+    hours_worked: 0.0682
+  most_drifted_feature: temp_c
+  mae_by_group:
+    Lower Garden: 3.0141
+    River Side: 2.6252
+    Upper Garden: 14.2031
+  worst_served_group: Upper Garden
+  mae_v1_on_check: 8.4435
+  mae_v2_on_check: 4.1868
+  decision: promote

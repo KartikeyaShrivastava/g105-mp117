@@ -1,0 +1,66 @@
+{
+  "v1": {
+    "best": "ridge",
+    "run_id": "e04247d9447143f4b2a93e4bdca840e3",
+    "all": [
+      {
+        "name": "ridge",
+        "mae_cv": 1.507643727448965,
+        "run_id": "e04247d9447143f4b2a93e4bdca840e3"
+      },
+      {
+        "name": "random_forest_small",
+        "mae_cv": 2.2543628211408375,
+        "run_id": "82e05bb7d8ca416581b1b2f474a8a09c"
+      },
+      {
+        "name": "random_forest_big",
+        "mae_cv": 2.181333263161837,
+        "run_id": "d31da23c5d4f409ab77328500b8d7357"
+      },
+      {
+        "name": "gradient_boosting",
+        "mae_cv": 1.6910691431778098,
+        "run_id": "c9f2d9d49d5c4c8f9561fbeee6b9f111"
+      },
+      {
+        "name": "gradient_boosting_deep",
+        "mae_cv": 1.7090825139081165,
+        "run_id": "7ed0c112953f4f3f85b08692af0173e3"
+      }
+    ]
+  },
+  "monitoring": {
+    "psi": {
+      "worker_exp_yr": 0.02345151986739615,
+      "rain_mm_week": 0.041689553036900195,
+      "slope_deg": 0.04742421360630216,
+      "temp_c": 3.5689902931670097,
+      "bush_age_yr": 0.04476747143308025,
+      "hours_worked": 0.06824708381885015
+    },
+    "most_drifted_feature": "temp_c",
+    "mae_by_group": {
+      "Lower Garden": 3.01410326317562,
+      "River Side": 2.625194755589631,
+      "Upper Garden": 14.203114806081361
+    },
+    "worst_served_group": "Upper Garden",
+    "mae_v1_on_check": 8.443507098730224,
+    "mae_v2_on_check": 4.186809476012211,
+    "improvement": 0.5041385733373939,
+    "decision": "promote",
+    "champion_version": 2,
+    "v2_run_id": "2a7cadb393534faf83c9b203a0591535",
+    "n_fit": 1210,
+    "n_check": 90,
+    "v2_candidate": "gradient_boosting_deep",
+    "inner_scores": {
+      "ridge": 5.076917624434002,
+      "random_forest_small": 4.353955888639676,
+      "random_forest_big": 4.1899253102453065,
+      "gradient_boosting": 3.478521992512489,
+      "gradient_boosting_deep": 3.4136786367384033
+    }
+  }
+}
