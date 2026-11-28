@@ -1,0 +1,8 @@
+outs:
+- md5: 30e22b1ad3aab4a992f18db00cb7be8a
+  size: 67117
+  hash: md5
+  path: train.csv
+meta:
+  sha256: 5a9fdf9e0da121873e897b1f0210322f5446d011b8ec61921a4a882344cb2002
+  note: original file from the problem zip, never opened in Excel

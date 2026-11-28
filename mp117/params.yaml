@@ -1,0 +1,52 @@
+# All settings read by the code in src/mp117 (via yaml.safe_load)
+paths:
+  train: data/raw/train.csv
+  later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+  findings: reports/findings.yaml
+  metrics: reports/metrics.json
+  champion_model: models/model.joblib
+  predictions: predictions/holdout_predictions.csv
+
+ids:
+  group_id: "G105"
+  problem_id: "MP117"
+
+columns:
+  target: kg_per_worker
+  numeric: [worker_exp_yr, rain_mm_week, slope_deg, temp_c, bush_age_yr, hours_worked]
+  categorical: [flush, section]
+  group: section
+
+# canonical (clean) spellings, taken from later.csv
+levels:
+  flush: [first, second, monsoon]
+  section: [Upper Garden, Lower Garden, River Side]
+
+cleaning:
+  sentinel_candidates: [-1, -9, -99, -999, -9999, 99, 999, 9999]
+  sentinel_min_count: 5
+  stuck_min_rows: 8
+  typo_ratio: 4.0          # target > ratio * median is suspicious
+  unit_factors: [10, 12, 60, 100, 1000]
+
+seed: 42
+cv_folds: 5
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: mp117_tea_plucking
+  registered_model_name: mp117_tea_model
+
+candidates:
+  - {name: ridge, type: ridge, params: {alpha: 1.0}}
+  - {name: random_forest_small, type: random_forest, params: {n_estimators: 150, max_depth: 8, min_samples_leaf: 3}}
+  - {name: random_forest_big, type: random_forest, params: {n_estimators: 300, max_depth: null, min_samples_leaf: 2}}
+  - {name: gradient_boosting, type: gradient_boosting, params: {n_estimators: 300, learning_rate: 0.05, max_depth: 3}}
+  - {name: gradient_boosting_deep, type: gradient_boosting, params: {n_estimators: 500, learning_rate: 0.05, max_depth: 4, subsample: 0.8}}
+
+monitoring:
+  psi_bins: 10
+  retrain_fraction: 0.7
+  inner_fit_fraction: 0.67   # of the 70% later rows: used to choose v2's settings (check set never touched)
+  min_improvement: 0.08    # promote v2 only if MAE is >= 8% lower than v1
